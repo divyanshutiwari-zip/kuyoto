@@ -5,9 +5,14 @@ FROM node:22-alpine AS frontend
 WORKDIR /app
 
 COPY package*.json ./
+
+# Copy scripts before npm ci because postinstall needs them
+COPY scripts ./scripts
+
 RUN npm ci
 
 COPY . .
+
 RUN npm run build
 
 
@@ -27,25 +32,24 @@ RUN apt-get update && apt-get install -y \
        pdo_mysql mbstring exif pcntl bcmath gd zip intl opcache \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Copy Laravel application
 COPY . .
 
-# Copy compiled Vite assets
 COPY --from=frontend /app/public/build ./public/build
 
-# Install production dependencies
+# Copy OCR and face detection assets generated during npm install
+COPY --from=frontend /app/public/vendor/ocr ./public/vendor/ocr
+COPY --from=frontend /app/public/vendor/face ./public/vendor/face
+
 RUN composer install \
     --no-dev \
     --no-interaction \
     --prefer-dist \
     --optimize-autoloader
 
-# Configure Apache to serve Laravel's public directory
 RUN sed -ri \
     -e 's!/var/www/html!/var/www/html/public!g' \
     -e 's!<VirtualHost \*:80>!<VirtualHost *:10000>!g' \
@@ -53,7 +57,6 @@ RUN sed -ri \
     && sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
     && a2enmod rewrite headers
 
-# Laravel permissions
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
