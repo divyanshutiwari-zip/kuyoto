@@ -1,0 +1,307 @@
+/* Kuyoto design tokens. DB themes (Superadmin → Themes) override these variables at runtime. */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import 'aos/dist/aos.css';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --radius-xs: 6px; --radius-sm: 10px; --radius-md: 14px; --radius-lg: 22px; --radius-xl: 32px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .18);
+  --shadow-md: 0 10px 30px -12px rgb(0 0 0 / .45);
+  --shadow-lg: 0 30px 80px -24px rgb(0 0 0 / .6);
+  --glow: 0 0 0 1px rgb(var(--brand) / .35), 0 18px 60px -18px rgb(var(--brand) / .55);
+}
+/* "Raat bazaar" — night-market dark (default) */
+:root, :root[data-theme="dark"] {
+  --bg: 12 17 14; --bg-elevated: 17 24 20; --surface: 21 29 24; --surface-2: 28 38 32;
+  --border: 37 49 41; --border-strong: 52 68 58;
+  --text: 238 244 238; --text-muted: 147 163 152; --text-inverse: 12 17 14;
+  --brand: 91 229 132; --brand-hover: 123 240 157; --brand-text: 91 229 132; --on-brand: 6 32 15;
+  --accent: 255 194 51; --pop: 255 107 87;
+  --success: 61 220 132; --warning: 255 176 32; --danger: 255 90 95; --info: 76 201 240;
+  color-scheme: dark;
+}
+/* "Din" — daylight */
+:root[data-theme="light"] {
+  --bg: 245 247 241; --bg-elevated: 255 255 255; --surface: 255 255 255; --surface-2: 238 242 234;
+  --border: 220 227 215; --border-strong: 195 205 189;
+  --text: 14 21 16; --text-muted: 91 107 96; --text-inverse: 245 247 241;
+  --brand: 31 163 90; --brand-hover: 24 138 75; --brand-text: 20 128 63; --on-brand: 255 255 255;
+  --accent: 232 162 0; --pop: 240 83 62;
+  --success: 22 163 74; --warning: 217 119 6; --danger: 220 38 38; --info: 2 132 199;
+  --shadow-md: 0 10px 30px -14px rgb(14 21 16 / .18); --shadow-lg: 0 30px 70px -28px rgb(14 21 16 / .28);
+  color-scheme: light;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; overflow-x: clip; }
+  /* Small phones (320px): nothing may push the page wider than the screen. */
+  .grid > *, .flex > .flex-1 { min-width: 0; }
+  input[type='file'] { max-width: 100%; }
+  .overflow-y-auto, .overflow-auto { overscroll-behavior: contain; }
+  img, svg, video, canvas, iframe { max-width: 100%; }
+  h1, h2, h3, p, dd, li { overflow-wrap: anywhere; }
+  /* Slim, theme-coloured scrollbars for every scrolling panel (sidebars, sheets, modals, tables). */
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: rgb(var(--border-strong)); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: rgb(var(--text-muted)); background-clip: content-box; border: 2px solid transparent; }
+  body { @apply bg-bg text-ink font-body antialiased; font-feature-settings: 'cv11', 'ss01'; }
+  html[lang="hi"] body { font-family: var(--font-hindi), var(--font-body); }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
+  ::selection { background: rgb(var(--brand) / .35); }
+  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea { color-scheme: inherit; }
+  [x-cloak] { display: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .container-k { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8; }
+  .h-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.045em; line-height: .9; font-variation-settings: 'wdth' 85; }
+  .h-section { @apply font-display text-[clamp(1.5rem,4vw,3.25rem)] font-bold leading-[1.02]; letter-spacing: -0.035em; text-wrap: balance; }
+  .lede { @apply text-muted text-[15px] sm:text-lg leading-relaxed max-w-[62ch]; text-wrap: pretty; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-[15px] font-semibold transition-[transform,background,box-shadow,color] duration-200 ease-out select-none whitespace-nowrap disabled:opacity-50 disabled:pointer-events-none active:scale-[.97]; }
+  .btn-sm { @apply h-9 px-4 text-sm; }
+  .btn-lg { @apply h-14 px-7 text-base; }
+  .btn-primary { @apply bg-brand text-onbrand hover:bg-brandhover; box-shadow: 0 8px 24px -10px rgb(var(--brand) / .7); }
+  .btn-outline { @apply border border-linestrong text-ink hover:border-ink bg-transparent; }
+  .btn-ghost { @apply text-ink hover:bg-surface2; }
+  .btn-danger { @apply bg-danger text-white hover:opacity-90; }
+  .btn-soft { @apply bg-surface2 text-ink hover:bg-line; }
+  .btn-link { @apply text-brandink underline-offset-4 hover:underline h-auto px-0; }
+  .btn-icon { @apply inline-grid place-items-center size-10 rounded-full text-ink hover:bg-surface2 transition; }
+
+  .card { @apply bg-surface border border-line rounded-lg; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .panel { @apply bg-elevated border border-line rounded-md; }
+
+  .field-label { @apply block text-sm font-medium text-ink mb-1.5; }
+  .field-help { @apply text-xs text-muted mt-1.5; }
+  .field-error { @apply text-xs text-danger mt-1.5; }
+  .input { @apply w-full h-11 rounded-sm bg-bg border border-line px-3.5 text-[15px] text-ink placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15; }
+  textarea.input { @apply h-auto py-2.5 leading-relaxed; }
+  select.input { @apply pr-9 appearance-none bg-no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%2393A398' stroke-width='1.6' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-position: right .9rem center; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 h-8 text-sm text-ink whitespace-nowrap transition hover:border-linestrong; }
+  .chip-on { @apply border-brand bg-brand/10 text-brandink; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold; }
+  .badge-brand { @apply bg-brand/15 text-brandink; }
+  .badge-accent { @apply bg-accent/15 text-accent; }
+  .badge-pop { @apply bg-pop/15 text-pop; }
+  .badge-muted { @apply bg-surface2 text-muted; }
+  .badge-danger { @apply bg-danger/15 text-danger; }
+  .badge-info { @apply bg-info/15 text-info; }
+
+  /* Sticker: the brand's hand-applied label (rotated, chunky) */
+  .sticker { @apply inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 font-display text-sm font-bold; transform: rotate(-3deg); box-shadow: 3px 3px 0 rgb(var(--text) / .9); }
+
+  /* Ticket: creator cards are bookable "tickets" with punched notches */
+  .ticket { position: relative; --notch: 11px; -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--notch-y, 72%), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% var(--notch-y, 72%), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--notch) at 0 var(--notch-y, 72%), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% var(--notch-y, 72%), #0000 98%, #000) right / 51% 100% no-repeat; }
+  .perf { background-image: linear-gradient(90deg, rgb(var(--border-strong)) 50%, transparent 0); background-size: 10px 1px; background-repeat: repeat-x; height: 1px; }
+
+  .prose-k { @apply text-ink leading-[1.75] text-[17px] max-w-[70ch]; }
+  .prose-k h2 { @apply font-display text-2xl sm:text-3xl font-bold mt-10 mb-3; }
+  .prose-k h3 { @apply font-display text-xl font-bold mt-8 mb-2; }
+  .prose-k p { @apply my-4; }
+  .prose-k a { @apply text-brandink underline underline-offset-4; }
+  .prose-k ul { @apply list-disc pl-6 my-4 space-y-1.5; }
+  .prose-k ol { @apply list-decimal pl-6 my-4 space-y-1.5; }
+  .prose-k blockquote { @apply border-l-4 border-brand pl-4 italic text-muted my-6; }
+  .prose-k img { @apply rounded-md my-6; }
+  .prose-k table { @apply w-full text-sm my-6; } .prose-k th, .prose-k td { @apply border border-line p-2 text-left; }
+  .prose-k code { @apply bg-surface2 rounded px-1.5 py-0.5 text-[.9em]; }
+
+  .scroll-x { @apply flex overflow-x-auto snap-x snap-mandatory; scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
+  .skeleton { @apply bg-surface2 animate-pulse rounded-sm; }
+  .card:has(> .table-k), :where(div, section):has(> .table-k) { overflow-x: auto; }
+  /* Scroll area inside sheets/modals/sidebars: stays inside, soft fade at both ends. */
+  .scroll-panel { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; min-height: 0;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); padding-top: 6px; padding-bottom: 14px; }
+  .sheet-grip { @apply mx-auto mt-2 h-1 w-10 rounded-full bg-linestrong sm:hidden; }
+  .table-k { @apply w-full text-sm; } .table-k th { @apply text-left font-medium text-muted px-3 py-2.5 border-b border-line whitespace-nowrap; } .table-k td { @apply px-3 py-3 border-b border-line align-middle; } .table-k tr:hover td { @apply bg-surface2/50; }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .safe-b { padding-bottom: env(safe-area-inset-bottom); }
+  .mask-fade-x { -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+}
+
+/* Face wall: columns drift in opposite directions (the hero's one big motion). */
+@keyframes wall-up { from { transform: translateY(0) } to { transform: translateY(-50%) } }
+@keyframes wall-down { from { transform: translateY(-50%) } to { transform: translateY(0) } }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.wall-col { animation: wall-up 60s linear infinite; } .wall-col:nth-child(even) { animation-name: wall-down; animation-duration: 75s; }
+.marquee-track { animation: marquee 45s linear infinite; } .marquee-track:hover { animation-play-state: paused; }
+@keyframes pop-in { 0% { transform: scale(.6) rotate(-8deg); opacity: 0 } 70% { transform: scale(1.06) rotate(-3deg) } 100% { transform: scale(1) rotate(-3deg); opacity: 1 } }
+.pop-in { animation: pop-in .6s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* SweetAlert2 → Kuyoto look */
+.swal2-popup { background: rgb(var(--surface)) !important; color: rgb(var(--text)) !important; border: 1px solid rgb(var(--border)); border-radius: var(--radius-lg) !important; font-family: var(--font-body) !important; }
+.swal2-title { font-family: var(--font-display) !important; letter-spacing: -0.02em; color: rgb(var(--text)) !important; }
+.swal2-html-container { color: rgb(var(--text-muted)) !important; }
+.swal2-confirm { background: rgb(var(--brand)) !important; color: rgb(var(--on-brand)) !important; border-radius: 999px !important; font-weight: 600 !important; box-shadow: none !important; }
+.swal2-cancel { background: rgb(var(--surface-2)) !important; color: rgb(var(--text)) !important; border-radius: 999px !important; }
+.swal2-deny { background: rgb(var(--danger)) !important; border-radius: 999px !important; }
+.swal2-input, .swal2-textarea, .swal2-select { background: rgb(var(--bg)) !important; color: rgb(var(--text)) !important; border: 1px solid rgb(var(--border)) !important; border-radius: var(--radius-sm) !important; box-shadow: none !important; }
+.swal2-toast { box-shadow: var(--shadow-lg) !important; }
+.ProseMirror { outline: none; min-height: 220px; } .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: rgb(var(--text-muted)); float: left; height: 0; pointer-events: none; }
+
+/* Phone: long stacked grids become swipe rows, so the home page feels like an app instead of an endless scroll. */
+@media (max-width: 639px) {
+  .rail { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: .75rem; margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; padding-bottom: .25rem;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; border: 0 !important; background: transparent !important; border-radius: 0 !important; overflow-y: visible; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 var(--rail, 78%); scroll-snap-align: start; min-width: 0; transform: none !important; }
+}
+.rail-x { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: .75rem; margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; padding-bottom: .25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail-x::-webkit-scrollbar { display: none; }
+.rail-x > * { flex: none; scroll-snap-align: start; }
+@media (min-width: 640px) { .rail-x { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; gap: 1rem; } }
+.tab-pill { display: grid; place-items: center; height: 1.75rem; width: 3rem; border-radius: 999px; transition: background-color .2s; }
+.tab-on .tab-pill { background: rgb(var(--brand) / .16); }
+
+/* Owner switch: Settings → Copy & inspect protection → Block text selection (form fields stay usable) */
+html.no-select body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.no-select input, html.no-select textarea, html.no-select [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+@keyframes toast-in { from { transform: translateY(-12px) scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
+.toast-in { animation: toast-in .32s cubic-bezier(.34,1.56,.64,1) both; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- v1.7 app feel ---------- */
+.safe-b-pad { padding-bottom: max(.625rem, env(safe-area-inset-bottom)); }
+.safe-t-pad { padding-top: env(safe-area-inset-top); }
+@keyframes sheet-up { from { transform: translateY(28px); opacity: 0 } to { transform: none; opacity: 1 } }
+.sheet-up { animation: sheet-up .32s cubic-bezier(.22,1,.36,1) both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.screen-in { animation: screen-in .26s cubic-bezier(.22,1,.36,1) backwards; } /* backwards: no transform left behind, so position:fixed children (sticky bars) stay fixed */
+@keyframes tab-bounce { 0% { transform: scale(1) } 40% { transform: scale(1.18) } 100% { transform: scale(1) } }
+.tab-on .tab-icon { animation: tab-bounce .35s cubic-bezier(.34,1.56,.64,1); }
+.app-bar-title { transition: opacity .18s, transform .18s; }
+@media (max-width: 1023px) {
+  /* Phones: page titles live in the app bar when you scroll; touch targets stay 44px+ */
+  .app-main .btn { min-height: 44px; }
+  .app-main .btn-sm { min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet-up, .screen-in, .tab-on .tab-icon { animation: none; } }
+
+/* ---------- v1.8 animated K mark ---------- */
+.kmark { overflow: visible; }
+.kmark-stem { transform-box: fill-box; transform-origin: 50% 100%; }
+.kmark-top, .kmark-bot { transform-box: fill-box; transform-origin: 0% 50%; }
+@keyframes k-stem { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes k-top-in { from { transform: translate(38%, -42%) rotate(-8deg); opacity: 0; } 70% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes k-bot-in { from { transform: translate(38%, 42%) rotate(8deg); opacity: 0; } 70% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes k-click { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.kmark-intro .kmark-stem { animation: k-stem .55s cubic-bezier(.22,1,.36,1) both; }
+.kmark-intro .kmark-top { animation: k-top-in .6s .3s cubic-bezier(.34,1.56,.64,1) both; }
+.kmark-intro .kmark-bot { animation: k-bot-in .6s .45s cubic-bezier(.34,1.56,.64,1) both; }
+.kmark-intro { animation: k-click .35s 1.05s ease-out both; transform-origin: center; }
+@keyframes k-open-top { 0%, 55%, 100% { transform: none; } 22% { transform: translate(7%, -9%); } }
+@keyframes k-open-bot { 0%, 55%, 100% { transform: none; } 22% { transform: translate(7%, 9%); } }
+.kmark-loop .kmark-top { animation: k-open-top 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+.kmark-loop .kmark-bot { animation: k-open-bot 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+.kmark-hover .kmark-top, .kmark-hover .kmark-bot { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+a:hover > .kmark-hover .kmark-top, .kmark-hover:hover .kmark-top { transform: translate(6%, -6%); }
+a:hover > .kmark-hover .kmark-bot, .kmark-hover:hover .kmark-bot { transform: translate(6%, 6%); }
+html[data-logo-motion="off"] .kmark *, html[data-logo-motion="off"] .kmark { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .kmark *, .kmark { animation: none !important; } }
+
+/* Slow-navigation loader (only shows if a page takes > 0.6 s) */
+#k-loader { position: fixed; left: 50%; top: 14px; z-index: 120; transform: translate(-50%, -12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s; color: rgb(var(--text));
+  background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border)); border-radius: 999px; padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; box-shadow: var(--shadow-md); }
+#k-loader.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* =====================================================================
+   v1.8 Kuyoto signature look — switchable in Superadmin → Settings → Look & feel
+   Motifs taken from the logo: the green wedge, the ticket (bookings are tickets),
+   perforation lines and a pressed, tactile button. No blurry glow blobs.
+   ===================================================================== */
+:root { --brand-shade: color-mix(in srgb, rgb(var(--brand)) 62%, #000); --edge: rgb(var(--text) / .9); }
+:root[data-theme="light"] { --edge: rgb(14 21 16); }
+
+/* Corner roundness */
+html[data-radius="sharp"] { --radius-xs: 3px; --radius-sm: 5px; --radius-md: 7px; --radius-lg: 10px; --radius-xl: 14px; }
+html[data-radius="round"] { --radius-xs: 8px; --radius-sm: 14px; --radius-md: 18px; --radius-lg: 26px; --radius-xl: 36px; }
+
+/* ---- Buttons ---- */
+html[data-buttons="pressed"] .btn-primary { box-shadow: 0 3px 0 0 var(--brand-shade); }
+html[data-buttons="pressed"] .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 0 0 var(--brand-shade); }
+html[data-buttons="pressed"] .btn-primary:active { transform: translateY(3px) scale(1); box-shadow: 0 0 0 0 var(--brand-shade); }
+html[data-buttons="pressed"] .btn-outline { box-shadow: 0 2px 0 0 rgb(var(--border-strong)); }
+html[data-buttons="pressed"] .btn-outline:active { transform: translateY(2px) scale(1); box-shadow: none; }
+html[data-buttons="flat"] .btn-primary { box-shadow: none; }
+
+/* ---- Ticket cards (signature) ---- */
+html[data-cards="ticket"] .card { box-shadow: 0 1px 0 rgb(var(--border-strong) / .6); }
+html[data-cards="ticket"] .card.divide-y > * + *, html[data-cards="ticket"] .divide-y.card > * + * { border-top-style: dashed; }
+html[data-cards="ticket"] .badge { border-radius: 6px; letter-spacing: .02em; box-shadow: inset 0 0 0 1px currentColor; --tw-shadow: 0 0 #0000; }
+html[data-cards="ticket"] .badge-muted { box-shadow: inset 0 0 0 1px rgb(var(--border-strong)); }
+html[data-cards="ticket"] .chip-on { box-shadow: inset 0 0 0 1px rgb(var(--brand)); }
+html[data-cards="ticket"] .input:focus { box-shadow: 0 0 0 3px rgb(var(--brand) / .18); --tw-ring-shadow: 0 0 #0000; }
+html[data-cards="ticket"] .k-noglow, html[data-cards="ticket"] .blur-3xl { display: none; }
+html[data-cards="outline"] .card { box-shadow: none; background: transparent; }
+html[data-cards="outline"] .k-noglow, html[data-cards="outline"] .blur-3xl { display: none; }
+
+/* The little green wedge from the logo, sitting in a card's corner */
+.k-wedge { position: relative; }
+.k-wedge::after { content: ''; position: absolute; top: 0; right: 14px; width: 18px; height: 10px; background: #5BE584; clip-path: polygon(0 0, 100% 0, 100% 100%); border-radius: 0 0 2px 0; }
+html[data-cards="soft"] .k-wedge::after, html[data-cards="outline"] .k-wedge::after { display: none; }
+
+/* Ticket: punched notches on both sides + a perforation line (status cards, auth card) */
+.k-ticket { position: relative; --n: 10px; --at: 50%;
+  -webkit-mask: radial-gradient(circle var(--n) at 0 var(--at), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% var(--at), #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle var(--n) at 0 var(--at), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% var(--at), #0000 98%, #000) right / 51% 100% no-repeat; }
+html[data-cards="soft"] .k-ticket, html[data-cards="outline"] .k-ticket { -webkit-mask: none; mask: none; }
+.k-perf { height: 0; border-top: 2px dashed rgb(var(--border-strong)); margin-inline: 14px; }
+
+/* Dark brand panels: dot-grid + giant faint K instead of glow blobs */
+.k-hero { position: relative; isolation: isolate; overflow: hidden; }
+.k-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .22; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / .55) 1px, transparent 1.2px); background-size: 14px 14px;
+  -webkit-mask: linear-gradient(120deg, transparent 35%, #000 100%); mask: linear-gradient(120deg, transparent 35%, #000 100%); }
+html[data-texture="off"] .k-hero::before, html[data-texture="off"] .grain::after { display: none; }
+.k-watermark { position: absolute; right: -6%; bottom: -18%; width: 52%; max-width: 260px; opacity: .1; color: #fff; pointer-events: none; z-index: -1; }
+
+/* Section label with a wedge tick (instead of plain grey caps) */
+.k-label { display: inline-flex; align-items: center; gap: .5rem; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+.k-label::before { content: ''; width: 10px; height: 7px; background: #5BE584; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+/* ---- Motion levels ---- */
+html[data-motion="calm"] .screen-in, html[data-motion="calm"] .sheet-up { animation-duration: .14s; }
+html[data-motion="calm"] [data-aos] { transition-duration: 200ms !important; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] [data-aos] { opacity: 1 !important; transform: none !important; }
+
+/* ---------- v1.8 auth "two halves" ---------- */
+.auth-k .kmark-top, .auth-k .kmark-bot { transition: filter .45s; }
+.auth-k-creator .kmark-bot, .auth-k-brand .kmark-top { filter: opacity(.22); }
+.auth-k-creator.kmark-intro .kmark-top { animation: k-top-in .6s .3s cubic-bezier(.34,1.56,.64,1) both, k-open-top 2.8s 1.5s cubic-bezier(.65,0,.35,1) infinite; }
+.auth-k-brand.kmark-intro .kmark-bot { animation: k-bot-in .6s .45s cubic-bezier(.34,1.56,.64,1) both, k-open-bot 2.8s 1.5s cubic-bezier(.65,0,.35,1) infinite; }
+.auth-tag { display: inline-flex; align-items: center; height: 38px; padding: 0 14px 0 8px; border-radius: 999px; font-size: 13px; font-weight: 600; color: rgb(255 255 255 / .55);
+  border: 1px dashed rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); transition: all .4s cubic-bezier(.22,1,.36,1); }
+.auth-tag-on { color: #fff; border-style: solid; border-color: rgb(91 229 132 / .7); background: rgb(91 229 132 / .12); transform: translateX(6px); }
+/* interlocking ticket halves */
+.role-ticket-l { -webkit-mask: radial-gradient(circle 9px at 100% 50%, #0000 97%, #000); mask: radial-gradient(circle 9px at 100% 50%, #0000 97%, #000); }
+.role-ticket-r { -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000); mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000); }
+@keyframes face-in { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+.auth-face { animation: face-in .7s cubic-bezier(.22,1,.36,1) both; }
+.auth-proof { animation: face-in .7s .35s cubic-bezier(.22,1,.36,1) both; }

@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('mgmt_tasks', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('influencer_id')->constrained('influencers')->cascadeOnDelete();
+            $t->string('title');
+            $t->timestamp('due_at')->nullable();
+            $t->timestamp('done_at')->nullable();
+            $t->boolean('remind')->default(false);
+            $t->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('mgmt_tasks');
+    }
+};
